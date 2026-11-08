@@ -5,9 +5,9 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const APP_HTML = process.env.WARPLAN_HTML || "D:/Nexus/Nexus_Standalone_Apps/WarPlan/resources/app/dist/index.html";
+const APP_HTML = process.env.WARPLAN_HTML || "D:/Dev/Nexus/Nexus_Standalone_Apps/WarPlan/resources/app/dist/index.html";
 // War Plan keeps its state in SQLite now (kv table, same keys as the old JSON); the JSON is only a backup copy.
-const STATE_DB = process.env.WARPLAN_DB || "D:/CT_Study/warplan.db";
+const STATE_DB = process.env.WARPLAN_DB || "D:/Dev/Nexus/prior-macx/CT_Study/warplan.db";
 const STATE_KEY = "charles-war-plan-v1";
 function readStateDb() {
   if (!fs.existsSync(STATE_DB)) return null;

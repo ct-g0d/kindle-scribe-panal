@@ -40,7 +40,7 @@ weather icons, and `layout.lua` (positions, so the Kindle's text lines up with t
 
 - Kindle with a jailbreak and KOReader's SSH server on (port 2222, login without password)
 - Windows, Node 22+ (uses `node:sqlite`), Git for Windows (for `ssh.exe`)
-- Local data sources: T3 Code, TokeX, War Plan (`D:/CT_Study/warplan.db`, or `WARPLAN_DB`) (each fails independently; the card just says unavailable)
+- Local data sources: T3 Code, TokeX, War Plan (`D:/Dev/Nexus/prior-macx/CT_Study/warplan.db`, or `WARPLAN_DB`) (each fails independently; the card just says unavailable)
 
 ## Run
 

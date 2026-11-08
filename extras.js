@@ -1,7 +1,7 @@
 // Token usage (from TokeX's local DB, read-only), usage limits and now playing. Weather is in weather.js.
 const { DatabaseSync } = require("node:sqlite");
 
-const TOKEX_DB = process.env.TOKEX_DB || "D:/TokeX/data/token-monitor.sqlite";
+const TOKEX_DB = process.env.TOKEX_DB || "D:/Dev/TokeX/data/token-monitor.sqlite";
 
 function localDate(d = new Date()) {
   return new Intl.DateTimeFormat("en-CA").format(d); // YYYY-MM-DD in the PC's own time zone
@@ -53,7 +53,7 @@ function writeCache(file, data) {
 // Usage limits (5h session / weekly windows) via TokeX's own limits module, using the logins TokeX already
 // has and the providers enabled in its settings. TokeX keeps these only in memory, so we ask the same way it
 // does, at most every LIMITS_TTL.
-const TOKEX_DIR = process.env.TOKEX_DIR || "D:/TokeX";
+const TOKEX_DIR = process.env.TOKEX_DIR || "D:/Dev/TokeX";
 const LIMITS_TTL = 5 * 60e3;
 // last good snapshot survives restarts (percentages and reset times only, no account details).
 // Per Windows account: each has its own TokeX logins, and a stale provider from another account would stick.
