@@ -12,4 +12,4 @@ Kindle Scribe live status dashboard driven over SSH from Windows, with offline K
 - **Repo hygiene:** Never commit runtime files (`panel*.log`, `panel*.pid`, `limits-cache*.json`, `playing-*.json`, `weather-cache.json`, `preview*.png`).
 - **UI & design:** Follow [DESIGN.md](DESIGN.md) for typography, tabular metrics, layout alignment, and e-ink-friendly contrast.
 - **Hidden spawns:** Spawn PowerShell/SSH child processes hidden (`windowsHide: true`).
-- **Git & PRs:** Branch off `main` and open a PR instead of pushing directly to `main`.
+- **Git & PRs:** Branch off `main`, open a PR, verify checks pass, and **always merge your PR** once ready—then sync local `main` and delete the merged branch. Never leave completed PRs sitting open unless asked.
