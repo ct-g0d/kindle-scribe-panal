@@ -4,7 +4,7 @@ const { createCanvas, loadImage } = require("@napi-rs/canvas");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const SRC = process.env.TOKEX_ICONS || "D:/TokeX/assets/icons";
+const SRC = process.env.TOKEX_ICONS || "D:/Dev/TokeX/assets/icons";
 const LOGOS = { claude: "claude.svg", codex: "tray-codex.svg", antigravity: "antigravity.svg" };
 
 (async () => {

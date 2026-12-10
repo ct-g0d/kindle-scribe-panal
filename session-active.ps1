@@ -1,7 +1,8 @@
 # Prints 1 if this Windows session is the one in use, else 0. run.js asks this before each push, so with several
 # accounts signed in only the one on screen drives the Kindle.
-# "In use": an active Remote Desktop session wins (with a loopback RDP the console just shows the RDP window),
-# otherwise the active console session. Switched-away and disconnected sessions are not active.
+# "In use": the active console session (the account signed in at the PC) wins, even while a Remote Desktop window
+# is open on it; a Remote Desktop session only counts when nobody is at the console. Switched-away and
+# disconnected sessions are not active.
 Add-Type @"
 using System;
 using System.Runtime.InteropServices;
@@ -25,7 +26,7 @@ public static class Wts {
             if (proto == Rdp) { if (rdp < 0) rdp = s.Id; } else if (console < 0) console = s.Id;
         }
         WTSFreeMemory(info);
-        return rdp >= 0 ? rdp : console;
+        return console >= 0 ? console : rdp;
     }
 }
 "@

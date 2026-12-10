@@ -8,3 +8,5 @@ preview-offline.png
 limits-cache*.json
 weather-cache.json
 *.tmp
+
+playing-*.json
