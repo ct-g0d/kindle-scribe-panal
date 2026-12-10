@@ -134,6 +134,19 @@ function push(png, full) {
   });
 }
 
+// Windows only shows an account the media playing in that account (Spotify in one is invisible to the other), so
+// every copy shares what it hears in playing-<user>.json and the copy that pushes shows whichever account is playing.
+const playingFile = (u) => path.join(__dirname, `playing-${u}.json`);
+async function nowPlaying() {
+  const mine = await readNowPlaying();
+  try { fs.writeFileSync(playingFile(os.userInfo().username), JSON.stringify({ at: Date.now(), playing: mine })); } catch {}
+  if (mine?.status === "Playing") return mine;
+  const other = fs.readdirSync(__dirname).filter((f) => /^playing-.+\.json$/.test(f))
+    .map((f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8")); } catch { return null; } })
+    .find((o) => o?.playing?.status === "Playing" && Date.now() - o.at < 3 * INTERVAL);
+  return other?.playing || mine;
+}
+
 let pushes = 0;
 let battery = null; // Kindle battery from the last push
 let lastTodos = null;
@@ -149,7 +162,7 @@ async function gather() {
     todos: (lastTodos = safe(readTodos) || lastTodos),
     weather: await readWeather(),
     limits: await readLimits(),
-    playing: await readNowPlaying(),
+    playing: await nowPlaying(),
     battery,
     now: Date.now(),
   };
@@ -161,14 +174,20 @@ let lastPushAt = 0;
 let active = null; // last session state, so the log only notes changes
 let installed = false;
 async function tick() {
+  // Confirm SSH works before checking the session, collecting data, or preparing any images.
+  if (await remote("true") === null) {
+    console.log(`${new Date().toLocaleTimeString()}  Kindle unreachable at ${HOST}:${PORT}, skipping update`);
+    return;
+  }
   const inUse = await sessionActive();
   if (inUse !== active) {
     console.log(`${new Date().toLocaleTimeString()}  ${inUse ? "this session is in use: pushing" : "another session is in use: paused"}`);
     if (inUse) lastPushAt = 0; // coming back: someone else drew meanwhile, so flash a full refresh
     active = inUse;
   }
-  if (!active) return;
-  // only the session in use touches the Kindle, so two accounts never install at once
+  if (!active) return void (await nowPlaying()); // still share our music with the copy that's pushing
+  await ready;
+  // only the session in use updates the Kindle, so two accounts never install at once
   if (!installed) { installed = true; await installApp(); await readBattery(); }
   const data = await gather();
   if (data.weather?.place?.name) place = data.weather.place;
@@ -200,7 +219,6 @@ async function main() {
   }
   // one per account, since every signed-in account runs its own loop from this folder (stop-panel.ps1 reads it)
   fs.writeFileSync(path.join(__dirname, `panel-${os.userInfo().username}.pid`), String(process.pid));
-  await ready;
   if (args.includes("--once")) return tick();
 
   console.log(`Agents panel -> ${HOST}:${PORT} every ${INTERVAL / 1000}s (Ctrl+C to stop)`);

@@ -27,6 +27,9 @@ While it's open the Kindle doesn't sleep on its own (it resets powerd's idle tim
 button still puts it to sleep; the PC skips drawing while it's asleep.
 
 - **PC sending**: the PC sends its frame every minute, but only draws it while the app is open and the Kindle is awake.
+- **Kindle unreachable**: before each update, the PC checks SSH on port 2222 (or `KINDLE_PORT`). If it cannot
+  connect and run a command, it skips data collection, rendering and uploads, then retries at the normal interval
+  (60 seconds by default). Updates resume automatically when SSH works again.
 - **PC quiet for 5 minutes**: the Kindle takes over. It shows the last PC data (a frame the PC sends every 5 pushes
   with the clock strip and weather card left empty, a "PC offline · Last data HH:MM" banner) and draws itself:
   a live clock, date and battery every minute, and weather it fetches from Open-Meteo every 30 minutes.
